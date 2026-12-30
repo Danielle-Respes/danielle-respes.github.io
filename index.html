@@ -33,8 +33,53 @@ main section{padding:54px 0 36px}main section>p{max-width:760px;color:#425661}.g
 <span>Linux forensics</span><h3>PHP2Shell</h3><small>Nov 13, 2026 &nbsp; / &nbsp; 18 of 18 flags</small>
 <p>I matched Apache requests to 62 shell launches on a WordPress server. An SSH search result looked like a pivot until I checked the command. It showed a local search for keys, with no confirmed movement to another host.</p><b>Apache · Sysmon · Defender XDR</b><small>Guided second pass · Dec 24, 2026</small>
 <details><summary>View investigation graphic</summary><a href="https://raw.githubusercontent.com/Danielle-Respes/Threat-Hunt-PHP2Shell/main/assets/hartwell-sentinel.webp"><img loading="lazy" src="https://raw.githubusercontent.com/Danielle-Respes/Threat-Hunt-PHP2Shell/main/assets/hartwell-sentinel.webp" alt="Hartwell investigation timeline using Apache, Linux process and authentication records"></a></details>
-<div class="links"><a href="https://github.com/Danielle-Respes/Threat-Hunt-PHP2Shell/blob/main/hunt-report.md">Read report ↗</a><a href="https://github.com/Danielle-Respes/Threat-Hunt-PHP2Shell">Repository ↗</a></div></article></div></section>
+<div class="links"><a href="https://github.com/Danielle-Respes/Threat-Hunt-PHP2Shell/blob/main/hunt-report.md">Read report ↗</a><a href="https://github.com/Danielle-Respes/Threat-Hunt-PHP2Shell">Repository ↗</a></div></article></div><div id="upcoming"></div></section>
 <aside id="lab"><span>Personal capstone · In development</span><h2>Keystone Financial</h2>
 <p>I’m building a Windows 11 honeypot for a fictional financial company. I’ve verified the virtual machine, Microsoft Defender for Endpoint and local MySQL logging. I plan to test 10 STIG hardening controls and compare AI-assisted triage with the underlying logs.</p>
 <a href="https://github.com/Danielle-Respes/Keystone-Financial-AI-Security-Capstone">Follow the lab on GitHub ↗</a></aside></main>
-<footer><div><strong>Danielle Respes &nbsp; · &nbsp; CompTIA Security+</strong><a href="https://github.com/Danielle-Respes?tab=repositories">All projects ↗</a><a href="https://www.linkedin.com/in/danielle-respes-64113767/">Contact on LinkedIn ↗</a></div></footer></body></html>
+<footer><div><strong>Danielle Respes &nbsp; · &nbsp; CompTIA Security+</strong><a href="https://github.com/Danielle-Respes?tab=repositories">All projects ↗</a><a href="https://www.linkedin.com/in/danielle-respes-64113767/">Contact on LinkedIn ↗</a></div></footer><script>
+(() => {
+  const root = 'https://github.com/Danielle-Respes/';
+  const raw = 'https://raw.githubusercontent.com/Danielle-Respes/';
+  const text = value => String(value).replaceAll('**','').replaceAll('&','&amp;')
+    .replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+  function card(p) {
+    const [name, subject] = p.title.split(' — ');
+    const repo = root + encodeURIComponent(p.repo);
+    const img = raw + encodeURIComponent(p.repo) + '/main/' + text(p.image);
+    const graphic = p.image ? '<details><summary>View investigation graphic</summary><a href="'+img+'"><img loading="lazy" src="'+img+'" alt="'+text(p.alt || name+' investigation graphic')+'"></a></details>' : '';
+    const report = p.report ? '<a href="'+repo+'/blob/main/'+text(p.report)+'">Read report'+(/\.pdf$/i.test(p.report)?' (PDF)':'')+' ↗</a>' : '';
+    const [first,...rest] = p.status;
+    return '<article><span>'+text(subject || 'Cyber range')+'</span><h3>'+text(name)+'</h3><small>'+text(first)+'</small><p>'+text(p.summary)+'</p><b>'+text(p.tools || '')+'</b>'+
+      rest.map(s=>'<small>'+text(s)+'</small>').join('')+graphic+
+      '<div class="links">'+report+'<a href="'+repo+'">Repository ↗</a></div></article>';
+  }
+  function render(data) {
+    const lab = data.lab;
+    const featured = data.projects.filter(p=>p.featured);
+    const cards = featured.map(card).join('');
+    const upcoming = data.upcoming.filter(p=>p.featured).map(p=>
+      '<details><summary>Upcoming · '+text(p.title)+'</summary><small>'+text(p.status)+'</small><p>'+text(p.summary)+'</p></details>').join('');
+    const link = root + encodeURIComponent(lab.repo);
+    const labHTML = '<span>Personal capstone · '+text(lab.status)+'</span><h2>'+text(lab.title)+'</h2><small>Started '+text(lab.started)+' · Updated '+text(lab.date)+'</small><p>My Windows honeypot lab uses a fictional financial company to explore hardening, digital forensics and AI-assisted triage.</p><p>'+text(lab.progress)+'</p><details><summary>View course reference design</summary><a href="'+link+'/blob/main/'+text(lab.image)+'"><img loading="lazy" src="'+raw+encodeURIComponent(lab.repo)+'/main/'+text(lab.preview)+'" alt="Course reference design for the lab, not a deployment record"></a></details><a href="'+link+'">Follow the lab on GitHub ↗</a>';
+    const byline = 'Danielle Respes · '+data.certifications.join(' · ');
+    document.querySelector('.grid').innerHTML = cards;
+    document.querySelector('#upcoming').innerHTML = upcoming;
+    document.querySelector('#lab').innerHTML = labHTML;
+    document.querySelector('footer strong').textContent = byline;
+  }
+  if (typeof document === 'undefined') return;
+  async function refresh(){
+    const path = 'Danielle-Respes/main/portfolio.json';
+    for (const url of [raw+path,'https://api.github.com/repos/Danielle-Respes/Danielle-Respes/contents/portfolio.json']) {
+      try {
+        const response = await fetch(url,{headers:{Accept:'application/vnd.github.raw+json'},signal:AbortSignal.timeout(8000)});
+        if (!response.ok) continue;
+        render(await response.json());
+        return;
+      } catch { /* Keep the static portfolio when offline. */ }
+    }
+  }
+  refresh();
+})();
+</script></body></html>

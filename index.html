@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Danielle Respes | AI Security &amp; Digital Forensics</title>
-<meta name="description" content="Explore Danielle Respes’s cyber range investigations, technical reports and AI honeypot capstone.">
+<meta name="description" content="Explore Danielle Respes’s cyber range investigations, technical reports and Keystone Financial cyber defense capstone.">
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f5f6f1;color:#102735;font:16px/1.55 system-ui,sans-serif}header,footer{background:#0b202c;color:#fff}nav,section,aside,footer div{width:min(90%,1130px);margin:auto}
 nav,footer div,.links{display:flex;align-items:center;justify-content:space-between;gap:18px}nav{padding:20px 0;border-bottom:1px solid #37505b;font-size:14px}nav strong{margin-right:auto;letter-spacing:-1px;font-size:23px}em{color:#79e1c7;font-style:normal}
@@ -34,9 +34,9 @@ main section{padding:54px 0 36px}main section>p{max-width:760px;color:#425661}.g
 <p>I matched Apache requests to 62 shell launches on a WordPress server. An SSH search result looked like a pivot until I checked the command. It showed a local search for keys, with no confirmed movement to another host.</p><b>Apache · Sysmon · Defender XDR</b><small>Guided second pass · Dec 24, 2026</small>
 <details><summary>View investigation graphic</summary><a href="https://raw.githubusercontent.com/Danielle-Respes/Threat-Hunt-PHP2Shell/main/assets/hartwell-sentinel.webp"><img loading="lazy" src="https://raw.githubusercontent.com/Danielle-Respes/Threat-Hunt-PHP2Shell/main/assets/hartwell-sentinel.webp" alt="Hartwell investigation timeline using Apache, Linux process and authentication records"></a></details>
 <div class="links"><a href="https://github.com/Danielle-Respes/Threat-Hunt-PHP2Shell/blob/main/hunt-report.md">Read report ↗</a><a href="https://github.com/Danielle-Respes/Threat-Hunt-PHP2Shell">Repository ↗</a></div></article></div><div id="upcoming"></div></section>
-<aside id="lab"><span>Personal capstone · In development</span><h2>Keystone Financial</h2>
-<p>I’m building a Windows 11 honeypot for a fictional financial company. I’ve verified the virtual machine, Microsoft Defender for Endpoint and local MySQL logging. I plan to test 10 STIG hardening controls and compare AI-assisted triage with the underlying logs.</p>
-<a href="https://github.com/Danielle-Respes/Keystone-Financial-AI-Security-Capstone">Follow the lab on GitHub ↗</a></aside></main>
+<aside id="lab"><span>Personal capstone · Incident report published</span><h2>Keystone Financial | Cyber Defense, Digital Forensics &amp; AI Security</h2>
+<p>I built a Windows 11 and MySQL honeypot in a guided Azure lab and configured two Microsoft Sentinel detections. I traced a ransom demand through 53 seconds of MySQL activity and used Windows logs to confirm a separate Remote Desktop sign-in. I published a nine-page incident report with AI-assisted analysis. Ten Windows 11 STIG checks and AI security testing are planned.</p>
+<a href="https://github.com/Danielle-Respes/Keystone-Financial-AI-Security-Capstone">View the lab on GitHub ↗</a> · <a href="https://github.com/Danielle-Respes/Keystone-Financial-AI-Security-Capstone/blob/main/docs/Keystone-Incident-Report.pdf">Read report (PDF) ↗</a></aside></main>
 <footer><div><strong>Danielle Respes &nbsp; · &nbsp; CompTIA Security+</strong><a href="https://github.com/Danielle-Respes?tab=repositories">All projects ↗</a><a href="https://www.linkedin.com/in/danielle-respes-64113767/">Contact on LinkedIn ↗</a></div></footer><script>
 (() => {
   const root = 'https://github.com/Danielle-Respes/';
@@ -61,7 +61,7 @@ main section{padding:54px 0 36px}main section>p{max-width:760px;color:#425661}.g
     const upcoming = data.upcoming.filter(p=>p.featured).map(p=>
       '<details><summary>Upcoming · '+text(p.title)+'</summary><small>'+text(p.status)+'</small><p>'+text(p.summary)+'</p></details>').join('');
     const link = root + encodeURIComponent(lab.repo);
-    const labHTML = '<span>Personal capstone · '+text(lab.status)+'</span><h2>'+text(lab.title)+'</h2><small>Started '+text(lab.started)+' · Updated '+text(lab.date)+'</small><p>My Windows honeypot lab uses a fictional financial company to explore hardening, digital forensics and AI-assisted triage.</p><p>'+text(lab.progress)+'</p><details><summary>View course reference design</summary><a href="'+link+'/blob/main/'+text(lab.image)+'"><img loading="lazy" src="'+raw+encodeURIComponent(lab.repo)+'/main/'+text(lab.preview)+'" alt="Course reference design for the lab, not a deployment record"></a></details><a href="'+link+'">Follow the lab on GitHub ↗</a>';
+    const labHTML = '<span>Personal capstone · '+text(lab.status)+'</span><h2>'+text(lab.title)+'</h2><small>Started '+text(lab.started)+' · Updated '+text(lab.date)+'</small><p>I built a Windows 11 and MySQL honeypot in a guided Azure lab and configured two Microsoft Sentinel detections.</p><p>'+text(lab.progress)+'</p><details><summary>View course reference design</summary><a href="'+link+'/blob/main/'+text(lab.image)+'"><img loading="lazy" src="'+raw+encodeURIComponent(lab.repo)+'/main/'+text(lab.preview)+'" alt="Course reference design for the lab, not a deployment record"></a></details><a href="'+link+'">View the lab on GitHub ↗</a> · <a href="https://github.com/Danielle-Respes/Keystone-Financial-AI-Security-Capstone/blob/main/docs/Keystone-Incident-Report.pdf">Read report (PDF) ↗</a>';
     const byline = 'Danielle Respes · '+data.certifications.join(' · ');
     document.querySelector('.grid').innerHTML = cards;
     document.querySelector('#upcoming').innerHTML = upcoming;

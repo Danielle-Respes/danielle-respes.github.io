@@ -16,14 +16,17 @@ main section{padding:54px 0 36px}main section>p{max-width:760px;color:#425661}.g
 <header><nav aria-label="Main"><strong>DR<em>.</em></strong><a href="#cases">Investigations</a><a href="#lab">Capstone</a><a href="https://github.com/Danielle-Respes">GitHub ↗</a></nav>
 <section class="hero"><div><span>AI security &amp; digital forensics</span><h1>Danielle Respes</h1>
 <p>I’m a CompTIA Security+ certified IT professional. I work in high school IT support and help triage security alerts. In cyber range investigations, I use Microsoft Sentinel, Defender and KQL to reconstruct incidents and explain where the evidence ends.</p>
-<p class="reward"><span>Cyber Range progress · January 2, 2027</span>LOG(N) Pacific notified me of a $100 reward for <a href="https://github.com/Danielle-Respes/Threat-Hunt-Broken-Guardrail">Broken Guardrail</a>, the December 2026 Cyber Range threat hunt. I completed all seven stages on December 23.</p>
+<p class="reward"><span>Cyber Range progress · January 2, 2027</span>From my first guided hunt to completing all 37 challenges in <a href="#broken-guardrail">Broken Guardrail</a>, I’ve learned to ask what the logs can actually prove. I also won <strong>$100 in the random draw</strong>.</p>
 <a class="btn" href="#cases">Explore cases ↓</a><a href="https://www.linkedin.com/in/danielle-respes">LinkedIn ↗</a></div>
 <img src="trace.svg" alt="Illustrated digital fingerprint crossed by a scan line"></section></header>
 <main><section id="cases"><span>LOG(N) Pacific Cyber Range</span><h2>Selected investigations</h2>
 <p>These are simulated incidents. I used AI for coaching, KQL troubleshooting and organizing notes. On guided second passes, I revisited the evidence behind my original answers.</p>
 <div class="grid"><article>
-<span>AI chatbot abuse</span><h3>Broken Guardrail</h3><small>Dec 23, 2026 &nbsp; / &nbsp; 37 of 37 flags</small>
+<span>AI chatbot abuse</span><h3 id="broken-guardrail">Broken Guardrail</h3><small>Dec 23, 2026 &nbsp; / &nbsp; 37 of 37 flags</small>
 <p>I followed a chatbot password reset through MCP and Windows logs to confirm lateral movement to a domain controller. Network logs showed 29,710 allowed command-and-control flows before containment.</p><b>Sentinel · KQL · Azure</b>
+<details><summary>Hunt results and what I learned</summary>
+<p>Of 23 finishers, 19 earned a perfect platform score, including me. LOG(N) Pacific received 17 reports and recognized three for report quality. I was one of seven winners drawn at random from the remaining 14 eligible participants.</p>
+<p>One lesson from the group debrief stuck with me. The logs showed credentials staged for transfer, but I couldn’t verify that they ever left the network. That distinction matters when I write up an investigation.</p></details>
 <details><summary>View investigation graphic</summary><a href="https://raw.githubusercontent.com/Danielle-Respes/Threat-Hunt-Broken-Guardrail/main/assets/broken-guardrail-comic.svg"><img loading="lazy" src="https://raw.githubusercontent.com/Danielle-Respes/Threat-Hunt-Broken-Guardrail/main/assets/broken-guardrail-comic.svg" alt="Seven illustrated steps from chatbot abuse to domain access"></a></details>
 <div class="links"><a href="https://github.com/Danielle-Respes/Threat-Hunt-Broken-Guardrail/blob/main/REPORT.md">Read report ↗</a><a href="https://github.com/Danielle-Respes/Threat-Hunt-Broken-Guardrail">Repository ↗</a></div></article>
 <article>
